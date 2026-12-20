@@ -1,0 +1,38 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "athletics-club-manager/member-list",
+	"title": "Member list",
+	"category": "athletics-club",
+	"icon": "groups",
+	"description": "Active members who agreed to have their name shown on the website, with their age category.",
+	"keywords": [
+		"members",
+		"runners"
+	],
+	"textdomain": "athletics-club-manager",
+	"attributes": {
+		"variant": {
+			"type": "string",
+			"default": "table",
+			"enum": [
+				"table",
+				"grid"
+			]
+		},
+		"showCategory": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide"
+		]
+	},
+	"editorScript": "athletics-club-manager-editor",
+	"style": "athletics-club-manager",
+	"render": "file:./render.php"
+}

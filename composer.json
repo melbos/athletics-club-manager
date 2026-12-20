@@ -1,0 +1,8 @@
+{
+	"name": "melbos/athletics-club-manager",
+	"description": "Membership for running and athletics clubs: online sign-up, approval, member profile with fee payments.",
+	"type": "wordpress-plugin",
+	"license": "GPL-2.0-or-later",
+	"require": { "php": ">=8.1" },
+	"autoload": { "psr-4": { "AthleticsClubManager\\": "src/" } }
+}

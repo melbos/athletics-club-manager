@@ -1,0 +1,44 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "athletics-club-manager/race-calendar",
+	"title": "Race calendar",
+	"category": "athletics-club",
+	"icon": "calendar-alt",
+	"description": "The season's races by month, added by the club or imported from the race portals chosen in the settings. Members tell the club which races they are going to.",
+	"keywords": [
+		"races",
+		"calendar",
+		"running"
+	],
+	"textdomain": "athletics-club-manager",
+	"attributes": {
+		"variant": {
+			"type": "string",
+			"default": "list",
+			"enum": [
+				"list",
+				"compact"
+			]
+		},
+		"months": {
+			"type": "number",
+			"default": 0
+		},
+		"showFilters": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide"
+		]
+	},
+	"editorScript": "athletics-club-manager-editor",
+	"style": "athletics-club-manager",
+	"viewScript": "file:./view.js",
+	"render": "file:./render.php"
+}

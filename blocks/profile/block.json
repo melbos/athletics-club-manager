@@ -1,0 +1,35 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "athletics-club-manager/profile",
+	"title": "Member profile",
+	"category": "athletics-club",
+	"icon": "admin-users",
+	"description": "A logged-in member sees and edits their details and sees their fee payments. Visitors who are not logged in see a login form.",
+	"keywords": [
+		"membership",
+		"profile",
+		"fee"
+	],
+	"textdomain": "athletics-club-manager",
+	"attributes": {
+		"variant": {
+			"type": "string",
+			"default": "card",
+			"enum": [
+				"card",
+				"plain"
+			]
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide"
+		]
+	},
+	"editorScript": "athletics-club-manager-editor",
+	"style": "athletics-club-manager",
+	"render": "file:./render.php"
+}

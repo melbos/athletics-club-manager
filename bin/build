@@ -1,0 +1,8 @@
+#!/bin/zsh
+# Builds public/ from resources/: SCSS with Dart Sass, scripts copied as they are.
+set -eu
+cd ${0:A:h}/..
+mkdir -p public/css public/js
+cp resources/scripts/editor.js public/js/editor.js
+sass --no-source-map --style=compressed resources/styles/club-members.scss public/css/club-members.css
+echo "build OK"

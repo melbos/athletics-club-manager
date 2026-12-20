@@ -1,0 +1,1160 @@
+# Copyright (C) 2026 Melita Poropat
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Athletics Club Manager 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/athletics-club-manager\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-20T17:30:59+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: athletics-club-manager\n"
+
+#. Plugin Name of the plugin
+#: athletics-club-manager.php
+msgid "Athletics Club Manager"
+msgstr ""
+
+#. Description of the plugin
+#: athletics-club-manager.php
+msgid "Membership and a race calendar for running and athletics clubs: an online application form, approval, member profiles, membership fees, a public member list, and a race calendar where members tell the club which races they go to."
+msgstr ""
+
+#. Author of the plugin
+#: athletics-club-manager.php
+msgid "Melita Poropat"
+msgstr ""
+
+#. Author URI of the plugin
+#: athletics-club-manager.php
+msgid "https://profiles.wordpress.org/mebo/"
+msgstr ""
+
+#: blocks/member-list/render.php:22
+msgid "The member list is empty."
+msgstr ""
+
+#: blocks/member-list/render.php:29
+#: src/Admin/Menu.php:77
+msgid "Name"
+msgstr ""
+
+#: blocks/member-list/render.php:29
+#: src/Admin/Menu.php:80
+msgid "Category"
+msgstr ""
+
+#: blocks/profile/render.php:27
+msgid "Log in with your username or email and the password you set after your membership was approved."
+msgstr ""
+
+#: blocks/profile/render.php:31
+msgid "Username or email"
+msgstr ""
+
+#: blocks/profile/render.php:32
+msgid "Password"
+msgstr ""
+
+#: blocks/profile/render.php:33
+msgid "Remember me"
+msgstr ""
+
+#: blocks/profile/render.php:34
+#: src/Races/Admin.php:94
+msgid "Log in"
+msgstr ""
+
+#: blocks/profile/render.php:37
+msgid "Forgot your password?"
+msgstr ""
+
+#: blocks/profile/render.php:46
+msgid "Club members see their profile here. Your account is not a member account."
+msgstr ""
+
+#. translators: %d: year.
+#: blocks/profile/render.php:62
+#: src/Admin/Menu.php:83
+#: src/Admin/UserProfile.php:83
+msgid "Member since"
+msgstr ""
+
+#: blocks/profile/render.php:63
+#: blocks/registration/render.php:90
+#: src/Admin/Menu.php:81
+#: src/Admin/Menu.php:143
+#: src/Admin/UserProfile.php:61
+msgid "Membership type"
+msgstr ""
+
+#: blocks/profile/render.php:64
+msgid "Age category"
+msgstr ""
+
+#. translators: %d: year.
+#: blocks/profile/render.php:65
+#: src/Admin/Menu.php:82
+#, php-format
+msgid "Membership fee %d"
+msgstr ""
+
+#: blocks/profile/render.php:67
+msgid "paid"
+msgstr ""
+
+#. translators: %s: amount.
+#: blocks/profile/render.php:67
+#, php-format
+msgid "not paid (%s)"
+msgstr ""
+
+#: blocks/profile/render.php:72
+#: src/Admin/Menu.php:41
+#: src/Admin/Menu.php:159
+#: src/Admin/UserProfile.php:87
+msgid "Fee payments"
+msgstr ""
+
+#: blocks/profile/render.php:75
+msgid "My details"
+msgstr ""
+
+#: blocks/profile/render.php:77
+msgid "Your details are saved."
+msgstr ""
+
+#. translators: %s: email address.
+#: blocks/profile/render.php:91
+#, php-format
+msgid "Account email: %s. You change your password and email in your account settings."
+msgstr ""
+
+#. translators: %s: email address.
+#: blocks/profile/render.php:92
+msgid "Account settings"
+msgstr ""
+
+#: blocks/profile/render.php:96
+msgid "Save details"
+msgstr ""
+
+#: blocks/profile/render.php:97
+msgid "Log out"
+msgstr ""
+
+#: blocks/race-calendar/render.php:35
+msgctxt "race calendar month"
+msgid "F Y"
+msgstr ""
+
+#. translators: day of the month of a race, PHP date format.
+#: blocks/race-calendar/render.php:39
+msgctxt "race day"
+msgid "j"
+msgstr ""
+
+#. translators: %s: names of members.
+#: blocks/race-calendar/render.php:52
+#: blocks/race-calendar/render.php:74
+#, php-format
+msgid "Going from the club: %s"
+msgstr ""
+
+#. translators: %d: number of members (1).
+#. translators: %d: number of members (several).
+#. translators: %d: number of members.
+#: blocks/race-calendar/render.php:54
+#: blocks/race-calendar/render.php:56
+#: blocks/race-calendar/render.php:77
+#, php-format
+msgid "%d club member is going"
+msgid_plural "%d club members are going"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: error message.
+#: blocks/race-calendar/render.php:58
+#, php-format
+msgid "That did not work: %s"
+msgstr ""
+
+#: blocks/race-calendar/render.php:84
+msgid "Search races or places"
+msgstr ""
+
+#: blocks/race-calendar/render.php:85
+msgid "e.g. half marathon, trail"
+msgstr ""
+
+#: blocks/race-calendar/render.php:88
+msgid "Month"
+msgstr ""
+
+#: blocks/race-calendar/render.php:90
+msgid "All months"
+msgstr ""
+
+#: blocks/race-calendar/render.php:96
+msgid "Registration open only"
+msgstr ""
+
+#: blocks/race-calendar/render.php:98
+msgid "My races"
+msgstr ""
+
+#: blocks/race-calendar/render.php:100
+msgid "races"
+msgstr ""
+
+#: blocks/race-calendar/render.php:105
+msgid "There are no races in the calendar yet."
+msgstr ""
+
+#: blocks/race-calendar/render.php:110
+msgid "You register for a race on the organiser's website (links next to each race)."
+msgstr ""
+
+#. translators: %s: link to the member profile.
+#: blocks/race-calendar/render.php:113
+#, php-format
+msgid "Club members can <a href=\"%s\">log in</a> to tell the club which races they are going to."
+msgstr ""
+
+#: blocks/race-calendar/render.php:138
+msgid "Club race"
+msgstr ""
+
+#: blocks/race-calendar/render.php:157
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: blocks/race-calendar/render.php:164
+msgid "Distance"
+msgstr ""
+
+#: blocks/race-calendar/render.php:171
+#: blocks/race-calendar/render.php:172
+msgid "I'm going"
+msgstr ""
+
+#: blocks/race-calendar/render.php:171
+#: blocks/race-calendar/render.php:172
+msgid "Going ✓ (cancel)"
+msgstr ""
+
+#: blocks/race-calendar/render.php:182
+msgid "No race matches your choice."
+msgstr ""
+
+#. translators: %s: list of portals.
+#: blocks/race-calendar/render.php:192
+#, php-format
+msgid "Races imported from: %s"
+msgstr ""
+
+#: blocks/registration/render.php:27
+msgid "Thank you, your application has been sent!"
+msgstr ""
+
+#: blocks/registration/render.php:28
+msgid "A confirmation is on its way to your email. When the club approves your membership, you will get an email with access to your member profile."
+msgstr ""
+
+#: blocks/registration/render.php:37
+msgid "You are already logged in."
+msgstr ""
+
+#: blocks/registration/render.php:39
+msgid "Open your member profile."
+msgstr ""
+
+#. translators: 1: membership type, 2: yearly fee.
+#: blocks/registration/render.php:51
+#, php-format
+msgid "%1$s – %2$s a year"
+msgstr ""
+
+#: blocks/registration/render.php:59
+msgid "The application was not sent. Please check the marked fields:"
+msgstr ""
+
+#: blocks/registration/render.php:65
+msgid "Personal details"
+msgstr ""
+
+#: blocks/registration/render.php:76
+msgid "Contact"
+msgstr ""
+
+#: blocks/registration/render.php:79
+#: src/Admin/Menu.php:78
+#: src/Admin/Menu.php:128
+#: src/Admin/Menu.php:396
+msgid "Email"
+msgstr ""
+
+#: blocks/registration/render.php:88
+msgid "Membership"
+msgstr ""
+
+#: blocks/registration/render.php:91
+msgid "Note (e.g. which races you run, how you heard about the club)"
+msgstr ""
+
+#. translators: %s: link to the privacy policy.
+#: blocks/registration/render.php:95
+#, php-format
+msgid "I agree that the club processes my data to keep its register of members, as described in the <a href=\"%s\">privacy policy</a>."
+msgstr ""
+
+#: blocks/registration/render.php:96
+msgid "I agree that the club processes my data to keep its register of members."
+msgstr ""
+
+#: blocks/registration/render.php:102
+msgid "Website"
+msgstr ""
+
+#: blocks/registration/render.php:109
+msgid "Send application"
+msgstr ""
+
+#: blocks/registration/render.php:110
+msgid "Fields marked with an asterisk (*) are required. The club reviews your application and replies by email."
+msgstr ""
+
+#: src/Admin/Menu.php:38
+#: src/Admin/Menu.php:39
+#: src/Admin/Menu.php:63
+msgid "Members"
+msgstr ""
+
+#: src/Admin/Menu.php:39
+msgid "All members"
+msgstr ""
+
+#: src/Admin/Menu.php:40
+#: src/Admin/Menu.php:114
+#: src/Applications.php:41
+msgid "Membership applications"
+msgstr ""
+
+#: src/Admin/Menu.php:40
+#: src/Races/Admin.php:48
+#: src/Races/Admin.php:120
+msgid "Applications"
+msgstr ""
+
+#: src/Admin/Menu.php:41
+msgid "Payments"
+msgstr ""
+
+#: src/Admin/Menu.php:42
+#: src/Admin/Menu.php:223
+msgid "Membership settings"
+msgstr ""
+
+#: src/Admin/Menu.php:42
+msgid "Settings"
+msgstr ""
+
+#: src/Admin/Menu.php:67
+msgid "Active"
+msgstr ""
+
+#. translators: %d: year.
+#: src/Admin/Menu.php:69
+#, php-format
+msgid "Not paid for %d"
+msgstr ""
+
+#. translators: %d: year.
+#: src/Admin/Menu.php:71
+#, php-format
+msgid "Paid for %d"
+msgstr ""
+
+#. translators: %d: year.
+#: src/Admin/Menu.php:72
+msgid "Former members"
+msgstr ""
+
+#: src/Admin/Menu.php:74
+msgid "Export register of members (CSV)"
+msgstr ""
+
+#: src/Admin/Menu.php:79
+#: src/Admin/Menu.php:396
+#: src/Fields.php:56
+msgid "Phone"
+msgstr ""
+
+#: src/Admin/Menu.php:87
+msgid "No members."
+msgstr ""
+
+#. translators: 1: paid, 2: fee.
+#: src/Admin/Menu.php:100
+#, php-format
+msgid "%1$s on %2$s"
+msgstr ""
+
+#. translators: 1: paid, 2: fee.
+#: src/Admin/Menu.php:100
+msgid "Not paid"
+msgstr ""
+
+#. translators: 1: paid, 2: fee.
+#: src/Admin/Menu.php:101
+msgid "record payment"
+msgstr ""
+
+#: src/Admin/Menu.php:119
+msgid "No new applications."
+msgstr ""
+
+#. translators: %s: date.
+#: src/Admin/Menu.php:126
+#, php-format
+msgid "Sent: %s"
+msgstr ""
+
+#: src/Admin/Menu.php:138
+msgid "Yes"
+msgstr ""
+
+#: src/Admin/Menu.php:138
+msgid "No"
+msgstr ""
+
+#: src/Admin/Menu.php:141
+msgid "On the public list"
+msgstr ""
+
+#: src/Admin/Menu.php:145
+#: src/Admin/Menu.php:179
+#: src/Admin/Menu.php:196
+#: src/Admin/UserProfile.php:106
+msgid "Note"
+msgstr ""
+
+#: src/Admin/Menu.php:149
+msgid "Approve and send access"
+msgstr ""
+
+#: src/Admin/Menu.php:150
+msgid "Reject the application? Its data will be deleted."
+msgstr ""
+
+#: src/Admin/Menu.php:150
+msgid "Reject"
+msgstr ""
+
+#: src/Admin/Menu.php:164
+msgid "New payment"
+msgstr ""
+
+#: src/Admin/Menu.php:169
+#: src/Admin/Menu.php:192
+msgid "Member"
+msgstr ""
+
+#: src/Admin/Menu.php:171
+#: src/Blocks.php:75
+msgid "– choose –"
+msgstr ""
+
+#: src/Admin/Menu.php:176
+msgid "Fee for the year"
+msgstr ""
+
+#: src/Admin/Menu.php:177
+#: src/Admin/Menu.php:194
+#: src/Admin/UserProfile.php:104
+msgid "Amount"
+msgstr ""
+
+#: src/Admin/Menu.php:178
+#: src/Admin/Menu.php:195
+#: src/Admin/UserProfile.php:105
+msgid "Payment date"
+msgstr ""
+
+#: src/Admin/Menu.php:179
+msgid "e.g. cash, bank transfer"
+msgstr ""
+
+#: src/Admin/Menu.php:181
+msgid "Save payment"
+msgstr ""
+
+#: src/Admin/Menu.php:189
+msgid "Latest payments"
+msgstr ""
+
+#: src/Admin/Menu.php:193
+#: src/Admin/UserProfile.php:103
+msgid "Year"
+msgstr ""
+
+#: src/Admin/Menu.php:202
+msgid "No payments yet."
+msgstr ""
+
+#: src/Admin/Menu.php:212
+msgid "Delete this payment?"
+msgstr ""
+
+#: src/Admin/Menu.php:212
+msgid "Delete"
+msgstr ""
+
+#. translators: %s: membership type.
+#: src/Admin/Menu.php:230
+#, php-format
+msgid "Annual fee: %s"
+msgstr ""
+
+#: src/Admin/Menu.php:233
+msgid "Member profile page"
+msgstr ""
+
+#: src/Admin/Menu.php:240
+msgid "– profile in the admin –"
+msgstr ""
+
+#: src/Admin/Menu.php:245
+msgid "The page with the Member profile block. Members land on it after logging in, and the welcome email links to it."
+msgstr ""
+
+#: src/Admin/Menu.php:246
+msgid "Email for new applications"
+msgstr ""
+
+#: src/Admin/Menu.php:249
+#: src/Races/Races.php:40
+msgid "Race calendar"
+msgstr ""
+
+#: src/Admin/Menu.php:250
+msgid "Races are imported once a day from the portals you turn on. The same race on several portals becomes one race, with a link to each portal."
+msgstr ""
+
+#: src/Admin/Menu.php:251
+msgid "Import only from a portal that allows it: ask the portal first, then confirm its permission here. A portal is imported only when it is turned on and its permission is confirmed. Nothing is imported until you do this; races the club adds itself need no portal."
+msgstr ""
+
+#: src/Admin/Menu.php:254
+msgid "Import"
+msgstr ""
+
+#: src/Admin/Menu.php:255
+msgid "Portal"
+msgstr ""
+
+#: src/Admin/Menu.php:256
+msgid "Permission"
+msgstr ""
+
+#: src/Admin/Menu.php:257
+#: src/Admin/Menu.php:277
+msgid "Remove"
+msgstr ""
+
+#: src/Admin/Menu.php:270
+msgid "The club has this portal's permission to import its race list"
+msgstr ""
+
+#: src/Admin/Menu.php:272
+msgid "Not imported until the permission is confirmed."
+msgstr ""
+
+#: src/Admin/Menu.php:285
+msgid "Add a portal"
+msgstr ""
+
+#: src/Admin/Menu.php:286
+msgid "Any portal that publishes its races in a standard format: an iCalendar feed, schema.org events in its pages, or another club site running this plugin."
+msgstr ""
+
+#: src/Admin/Menu.php:288
+msgid "Portal name"
+msgstr ""
+
+#: src/Admin/Menu.php:289
+#: src/Admin/Menu.php:396
+#: src/Fields.php:57
+msgid "Address"
+msgstr ""
+
+#: src/Admin/Menu.php:290
+msgid "Format"
+msgstr ""
+
+#: src/Admin/Menu.php:298
+msgid "Months ahead"
+msgstr ""
+
+#: src/Admin/Menu.php:303
+msgid "Last race import"
+msgstr ""
+
+#. translators: %s: error.
+#: src/Admin/Menu.php:309
+#, php-format
+msgid "error – %s"
+msgstr ""
+
+#. translators: 1: races found, 2: new races.
+#: src/Admin/Menu.php:309
+#, php-format
+msgid "%1$d races, %2$d new"
+msgstr ""
+
+#: src/Admin/Menu.php:313
+msgid "No races imported yet."
+msgstr ""
+
+#: src/Admin/Menu.php:318
+msgid "Import races now"
+msgstr ""
+
+#. translators: %d: number of races.
+#: src/Admin/Menu.php:335
+#, php-format
+msgid "%d races imported."
+msgstr ""
+
+#. translators: %d: number of races.
+#: src/Admin/Menu.php:335
+msgid "Some portals did not answer, see the list below."
+msgstr ""
+
+#: src/Admin/Menu.php:348
+msgid "The application is approved. The member got an email with access."
+msgstr ""
+
+#: src/Admin/Menu.php:355
+msgid "The application is rejected and deleted."
+msgstr ""
+
+#: src/Admin/Menu.php:366
+msgid "The payment was not saved: check the member, year, amount and date."
+msgstr ""
+
+#: src/Admin/Menu.php:369
+msgid "The payment is saved."
+msgstr ""
+
+#: src/Admin/Menu.php:376
+msgid "The payment is deleted."
+msgstr ""
+
+#: src/Admin/Menu.php:382
+msgid "Settings saved."
+msgstr ""
+
+#: src/Admin/Menu.php:396
+#: src/Fields.php:52
+msgid "Last name"
+msgstr ""
+
+#: src/Admin/Menu.php:396
+#: src/Fields.php:51
+msgid "First name"
+msgstr ""
+
+#: src/Admin/Menu.php:396
+#: src/Fields.php:55
+msgid "Personal ID number"
+msgstr ""
+
+#: src/Admin/Menu.php:396
+#: src/Fields.php:53
+msgid "Date of birth"
+msgstr ""
+
+#: src/Admin/Menu.php:396
+#: src/Fields.php:54
+msgid "Gender"
+msgstr ""
+
+#: src/Admin/Menu.php:396
+#: src/Fields.php:58
+#: src/Races/Admin.php:41
+#: src/Races/Admin.php:119
+msgid "Town"
+msgstr ""
+
+#: src/Admin/Menu.php:396
+msgid "Membership category"
+msgstr ""
+
+#: src/Admin/Menu.php:396
+#: src/Admin/UserProfile.php:80
+msgid "Date joined"
+msgstr ""
+
+#: src/Admin/Menu.php:396
+#: src/Admin/UserProfile.php:81
+msgid "Date left"
+msgstr ""
+
+#: src/Admin/Menu.php:396
+#: src/Admin/UserProfile.php:75
+msgid "Status"
+msgstr ""
+
+#: src/Admin/Menu.php:411
+#: src/Admin/Menu.php:424
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: src/Admin/UserProfile.php:40
+msgid "Club member details"
+msgstr ""
+
+#: src/Admin/UserProfile.php:44
+msgid "Public member list"
+msgstr ""
+
+#: src/Admin/UserProfile.php:77
+msgid "Active member"
+msgstr ""
+
+#: src/Admin/UserProfile.php:78
+msgid "Former member"
+msgstr ""
+
+#: src/Admin/UserProfile.php:90
+msgid "Record payment"
+msgstr ""
+
+#: src/Admin/UserProfile.php:110
+msgid "No payments recorded yet."
+msgstr ""
+
+#: src/Applications.php:70
+msgid "The form has expired. Please check your details and send it again."
+msgstr ""
+
+#: src/Applications.php:82
+msgid "Your consent to the processing of your data is needed to apply."
+msgstr ""
+
+#: src/Applications.php:85
+msgid "An account with this email already exists. Log in or contact the club."
+msgstr ""
+
+#: src/Applications.php:95
+msgid "Too many applications were sent from your connection. Try again in an hour or contact the club."
+msgstr ""
+
+#: src/Applications.php:103
+msgid "The application was not saved. Try again or contact the club."
+msgstr ""
+
+#: src/Applications.php:147
+msgid "The application does not exist."
+msgstr ""
+
+#: src/Applications.php:150
+msgid "An account with the application's email already exists."
+msgstr ""
+
+#: src/Fields.php:29
+msgid "Employed"
+msgstr ""
+
+#: src/Fields.php:30
+msgid "Retired or additional family member"
+msgstr ""
+
+#: src/Fields.php:39
+msgid "Female"
+msgstr ""
+
+#: src/Fields.php:40
+msgid "Male"
+msgstr ""
+
+#: src/Fields.php:59
+msgid "My name and age category may be shown in the member list on the club's website."
+msgstr ""
+
+#. translators: %s: field label, e.g. "Telefon".
+#: src/Fields.php:108
+#, php-format
+msgid "Please fill in: %s."
+msgstr ""
+
+#: src/Fields.php:112
+msgid "The date of birth is not valid."
+msgstr ""
+
+#: src/Fields.php:115
+msgid "Please choose a gender."
+msgstr ""
+
+#: src/Fields.php:118
+msgid "The personal ID number is not valid."
+msgstr ""
+
+#: src/Fields.php:121
+msgid "The phone number is not valid."
+msgstr ""
+
+#: src/Fields.php:124
+msgid "Please enter a valid email address."
+msgstr ""
+
+#: src/Fields.php:127
+msgid "Please choose a membership type."
+msgstr ""
+
+#: src/Install.php:38
+msgid "Club member"
+msgstr ""
+
+#. translators: %s: name of the person who signed up.
+#: src/Mailer.php:23
+#, php-format
+msgid "New membership application: %s"
+msgstr ""
+
+#. translators: 1: name, 2: link to the list of applications.
+#: src/Mailer.php:26
+#, php-format
+msgid ""
+"A new membership application has arrived from %1$s.\n"
+"\n"
+"You can review and approve it here:\n"
+"%2$s"
+msgstr ""
+
+#. translators: %s: club name.
+#: src/Mailer.php:35
+#, php-format
+msgid "We have received your application – %s"
+msgstr ""
+
+#. translators: 1: first name, 2: club name.
+#: src/Mailer.php:38
+#, php-format
+msgid ""
+"Hello %1$s,\n"
+"\n"
+"thank you for applying for membership of %2$s. When the club approves it, you will get an email with a link to your member profile.\n"
+"\n"
+"Best regards,\n"
+"%2$s"
+msgstr ""
+
+#. translators: %s: club name.
+#: src/Mailer.php:63
+#, php-format
+msgid "Welcome to %s"
+msgstr ""
+
+#. translators: 1: first name, 2: club name, 3: user name, 4: link to set a password, 5: link to the member profile.
+#: src/Mailer.php:66
+#, php-format
+msgid ""
+"Hello %1$s,\n"
+"\n"
+"your membership of %2$s is approved.\n"
+"\n"
+"Username: %3$s\n"
+"Set your password here:\n"
+"%4$s\n"
+"\n"
+"After that you can see and edit your details and see your fee payments in your member profile:\n"
+"%5$s\n"
+"\n"
+"Best regards,\n"
+"%2$s"
+msgstr ""
+
+#: src/Profile.php:47
+msgid "The form has expired. Please check the details and save again."
+msgstr ""
+
+#: src/Races/Admin.php:29
+msgid "Race details"
+msgstr ""
+
+#: src/Races/Admin.php:30
+#: src/Races/Admin.php:122
+msgid "Members going"
+msgstr ""
+
+#: src/Races/Admin.php:40
+#: src/Races/Admin.php:117
+msgid "Date"
+msgstr ""
+
+#: src/Races/Admin.php:40
+msgid "second date only for races over several days"
+msgstr ""
+
+#: src/Races/Admin.php:42
+msgid "Type"
+msgstr ""
+
+#: src/Races/Admin.php:43
+msgid "Distances"
+msgstr ""
+
+#: src/Races/Admin.php:43
+msgid "separated by semicolons"
+msgstr ""
+
+#: src/Races/Admin.php:49
+msgid "Registration link"
+msgstr ""
+
+#: src/Races/Admin.php:49
+msgid "for races the club adds itself"
+msgstr ""
+
+#: src/Races/Admin.php:50
+msgid "Club note"
+msgstr ""
+
+#: src/Races/Admin.php:50
+msgid "e.g. the club pays the entry fee, shared transport"
+msgstr ""
+
+#: src/Races/Admin.php:51
+msgid "Display"
+msgstr ""
+
+#: src/Races/Admin.php:51
+msgid "Club race (highlighted in the calendar)"
+msgstr ""
+
+#: src/Races/Admin.php:51
+msgid "Hide from the calendar"
+msgstr ""
+
+#: src/Races/Admin.php:56
+msgid "On the portals:"
+msgstr ""
+
+#: src/Races/Admin.php:58
+msgid "Once you save a race, the daily import no longer changes its details, only its links and registration status."
+msgstr ""
+
+#: src/Races/Admin.php:65
+msgid "Nobody from the club yet."
+msgstr ""
+
+#: src/Races/Admin.php:118
+#: src/Races/Races.php:39
+msgid "Race"
+msgstr ""
+
+#: src/Races/Admin.php:121
+msgid "Race portals"
+msgstr ""
+
+#: src/Races/Api.php:93
+msgid "Only logged-in club members can sign up for a race."
+msgstr ""
+
+#: src/Races/Api.php:121
+#: src/Races/Api.php:138
+msgid "The race does not exist."
+msgstr ""
+
+#: src/Races/Races.php:38
+msgid "Races"
+msgstr ""
+
+#: src/Races/Races.php:41
+msgid "Add race"
+msgstr ""
+
+#: src/Races/Races.php:42
+msgid "Edit race"
+msgstr ""
+
+#: src/Races/Races.php:43
+msgid "All races"
+msgstr ""
+
+#: src/Races/Races.php:44
+msgid "Search races"
+msgstr ""
+
+#: src/Races/Races.php:45
+msgid "No races."
+msgstr ""
+
+#: src/Races/Races.php:138
+msgid "Registration open"
+msgstr ""
+
+#: src/Races/Races.php:139
+msgid "Registration closed"
+msgstr ""
+
+#: src/Races/Races.php:140
+msgid "Registration soon"
+msgstr ""
+
+#: src/Races/Races.php:141
+msgid "Check on the portal"
+msgstr ""
+
+#: src/Races/Sources/CustomSource.php:45
+msgid "iCalendar feed (.ics)"
+msgstr ""
+
+#: src/Races/Sources/CustomSource.php:46
+msgid "Web page with schema.org events"
+msgstr ""
+
+#: src/Races/Sources/CustomSource.php:47
+msgid "Another site with Athletics Club Manager"
+msgstr ""
+
+#: public/js/editor.js:14
+msgid "Card"
+msgstr ""
+
+#: public/js/editor.js:15
+msgid "Plain"
+msgstr ""
+
+#: public/js/editor.js:16
+msgid "Table"
+msgstr ""
+
+#: public/js/editor.js:17
+msgid "Card grid"
+msgstr ""
+
+#: public/js/editor.js:18
+msgid "List"
+msgstr ""
+
+#: public/js/editor.js:19
+msgid "Compact"
+msgstr ""
+
+#: public/js/editor.js:44
+msgid "Variant"
+msgstr ""
+
+#: public/js/editor.js:47
+msgid "Block style"
+msgstr ""
+
+#: public/js/editor.js:54
+msgid "Show filters"
+msgstr ""
+
+#: public/js/editor.js:60
+msgid "Months ahead (0 = as in the settings)"
+msgstr ""
+
+#: public/js/editor.js:68
+msgid "Show age category"
+msgstr ""
+
+#: blocks/member-list/block.json
+msgctxt "block title"
+msgid "Member list"
+msgstr ""
+
+#: blocks/member-list/block.json
+msgctxt "block description"
+msgid "Active members who agreed to have their name shown on the website, with their age category."
+msgstr ""
+
+#: blocks/member-list/block.json
+msgctxt "block keyword"
+msgid "members"
+msgstr ""
+
+#: blocks/member-list/block.json
+msgctxt "block keyword"
+msgid "runners"
+msgstr ""
+
+#: blocks/profile/block.json
+msgctxt "block title"
+msgid "Member profile"
+msgstr ""
+
+#: blocks/profile/block.json
+msgctxt "block description"
+msgid "A logged-in member sees and edits their details and sees their fee payments. Visitors who are not logged in see a login form."
+msgstr ""
+
+#: blocks/profile/block.json
+#: blocks/registration/block.json
+msgctxt "block keyword"
+msgid "membership"
+msgstr ""
+
+#: blocks/profile/block.json
+msgctxt "block keyword"
+msgid "profile"
+msgstr ""
+
+#: blocks/profile/block.json
+msgctxt "block keyword"
+msgid "fee"
+msgstr ""
+
+#: blocks/race-calendar/block.json
+msgctxt "block title"
+msgid "Race calendar"
+msgstr ""
+
+#: blocks/race-calendar/block.json
+msgctxt "block description"
+msgid "The season's races by month, added by the club or imported from the race portals chosen in the settings. Members tell the club which races they are going to."
+msgstr ""
+
+#: blocks/race-calendar/block.json
+msgctxt "block keyword"
+msgid "races"
+msgstr ""
+
+#: blocks/race-calendar/block.json
+msgctxt "block keyword"
+msgid "calendar"
+msgstr ""
+
+#: blocks/race-calendar/block.json
+msgctxt "block keyword"
+msgid "running"
+msgstr ""
+
+#: blocks/registration/block.json
+msgctxt "block title"
+msgid "Membership application"
+msgstr ""
+
+#: blocks/registration/block.json
+msgctxt "block description"
+msgid "A form to apply for club membership. The club approves applications in the admin."
+msgstr ""
+
+#: blocks/registration/block.json
+msgctxt "block keyword"
+msgid "application"
+msgstr ""
+
+#: blocks/registration/block.json
+msgctxt "block keyword"
+msgid "form"
+msgstr ""

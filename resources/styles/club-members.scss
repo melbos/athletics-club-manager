@@ -1,0 +1,551 @@
+// Athletics Club Manager: forms, member profile, member list.
+// BEM components c-form, c-member-profile, c-member-list. Colours come from the theme's design
+// tokens (--wp--custom--ui--*), so each style variation of the theme restyles them; fallbacks
+// keep the blocks readable in any other theme.
+
+@function ui($path, $fallback) {
+  @return var(--wp--custom--ui--#{$path}, #{$fallback});
+}
+
+$gap: 20px;
+
+// ---- c-form --------------------------------------------------------------------------------------
+
+.c-form {
+  max-width: 760px;
+  margin-inline: auto;
+  color: ui(text, #1b2430);
+
+  &--card {
+    padding: clamp(20px, 4vw, 40px);
+    background: ui(card--background, #fff);
+    border: ui(card--border, 1px solid #e3ded3);
+    border-radius: ui(card--radius, 10px);
+  }
+
+  &__form { display: grid; gap: 28px; }
+
+  &__group {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+
+  &__legend,
+  &__heading {
+    margin: 0 0 14px;
+    padding: 0;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: ui(label, #1c4d7a);
+  }
+
+  &__heading { margin-top: 32px; }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 16px $gap;
+  }
+
+  &__field {
+    display: grid;
+    gap: 6px;
+    align-content: start;
+
+    &--checkbox { grid-column: 1 / -1; }
+    &--textarea { margin-top: 16px; }
+    &--checkbox + &--checkbox,
+    &--select + &--checkbox,
+    &--textarea + &--checkbox { margin-top: 14px; }
+  }
+
+  &__label {
+    font-size: 14px;
+    font-weight: 600;
+    color: ui(heading, #0f2a44);
+  }
+
+  &__required { color: #b32d2e; }
+
+  &__input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 16px; // no zoom on iOS
+    color: ui(text, #1b2430);
+    background: ui(card--background, #fff);
+    border: 1px solid ui(rule, #c9c3b6);
+    border-radius: 6px;
+
+    &:focus {
+      outline: 3px solid color-mix(in srgb, ui(accent, #8cd600) 60%, transparent);
+      outline-offset: 1px;
+      border-color: ui(heading, #0f2a44);
+    }
+
+    .has-error & { border-color: #b32d2e; }
+  }
+
+  textarea.c-form__input { min-height: 110px; resize: vertical; }
+
+  &__check {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 15px;
+    line-height: 1.5;
+
+    input {
+      flex: none;
+      width: 20px;
+      height: 20px;
+      margin: 2px 0 0;
+      accent-color: ui(heading, #0f2a44);
+    }
+
+    a { color: ui(link, #0f2a44); }
+  }
+
+  &__error {
+    margin: 0;
+    font-size: 14px;
+    color: #b32d2e;
+  }
+
+  &__hint,
+  &__intro {
+    margin: 0;
+    font-size: 14px;
+    color: ui(muted, #4a5563);
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 24px;
+    align-items: center;
+  }
+
+  &__submit {
+    min-height: 48px;
+    padding: 12px 28px;
+    font: inherit;
+    font-weight: 700;
+    color: ui(button--text, #fff);
+    background: ui(button--background, #0f2a44);
+    border: 0;
+    border-radius: ui(button--radius, 6px);
+    text-transform: ui(button--transform, none);
+    letter-spacing: ui(button--spacing, 0);
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible { filter: brightness(1.12); }
+  }
+
+  &__link { color: ui(link, #0f2a44); font-size: 15px; }
+
+  &__notice {
+    padding: 16px 18px;
+    border-left: 4px solid ui(label, #1c4d7a);
+    background: color-mix(in srgb, ui(label, #1c4d7a) 8%, transparent);
+    border-radius: 4px;
+
+    p, ul { margin: 0; }
+    ul { padding-left: 1.2em; margin-top: 6px; }
+
+    &--success {
+      border-color: ui(accent, #8cd600);
+      background: color-mix(in srgb, ui(accent, #8cd600) 14%, transparent);
+    }
+
+    &--error {
+      border-color: #b32d2e;
+      background: #fcf0f1;
+      color: #5c1213;
+    }
+  }
+
+  &__notice-title { font-weight: 700; }
+
+  // Bots fill it in, people never see it.
+  &__hp {
+    position: absolute !important;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  // wp_login_form() on the profile block.
+  #loginform {
+    display: grid;
+    gap: 14px;
+    margin-top: 18px;
+
+    p { margin: 0; display: grid; gap: 6px; }
+    label { font-size: 14px; font-weight: 600; }
+    .login-remember label { display: flex; gap: 8px; font-weight: 400; }
+
+    .input {
+      box-sizing: border-box;
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 12px;
+      font-size: 16px;
+      border: 1px solid ui(rule, #c9c3b6);
+      border-radius: 6px;
+    }
+
+    .button-primary {
+      justify-self: start;
+      min-height: 48px;
+      padding: 12px 28px;
+      font: inherit;
+      font-weight: 700;
+      color: ui(button--text, #fff);
+      background: ui(button--background, #0f2a44);
+      border: 0;
+      border-radius: ui(button--radius, 6px);
+      cursor: pointer;
+    }
+  }
+}
+
+// ---- c-member-profile ----------------------------------------------------------------------------
+
+.c-member-profile {
+  &__summary {
+    padding: 20px 22px;
+    color: ui(band--text, #fff);
+    background: ui(band--background, #0f2a44);
+    border-radius: ui(card--radius, 10px);
+  }
+
+  &__name {
+    margin: 0 0 14px;
+    font-size: 24px;
+    font-weight: 800;
+  }
+
+  &__facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px 20px;
+    margin: 0;
+
+    dt {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: ui(band--label, #8cd600);
+    }
+
+    dd { margin: 4px 0 0; font-weight: 600; }
+    .is-unpaid { color: #ffb4b4; }
+  }
+
+  &__payments { width: 100%; }
+}
+
+// ---- c-member-list -------------------------------------------------------------------------------
+
+.c-member-list {
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    background: ui(card--background, #fff);
+    border: ui(card--border, 1px solid #e3ded3);
+    border-radius: ui(card--radius, 10px);
+  }
+
+  &__name { font-weight: 600; }
+
+  &__category {
+    font-size: 13px;
+    font-weight: 700;
+    color: ui(label, #1c4d7a);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+// ---- c-race-calendar -----------------------------------------------------------------------------
+
+.c-race-calendar {
+  color: ui(text, #1b2430);
+
+  &__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 20px;
+    align-items: flex-end;
+    margin: 0 0 32px;
+    padding: 18px 20px;
+    background: ui(card--background, #fff);
+    border: ui(card--border, 1px solid #e3ded3);
+    border-radius: ui(card--radius, 10px);
+  }
+
+  &__filter {
+    display: grid;
+    gap: 6px;
+
+    &--search { flex: 1 1 260px; }
+  }
+
+  &__filter-label {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: ui(label, #1c4d7a);
+  }
+
+  &__input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 12px;
+    font: inherit;
+    font-size: 16px;
+    color: ui(text, #1b2430);
+    background: ui(card--background, #fff);
+    border: 1px solid ui(rule, #c9c3b6);
+    border-radius: 6px;
+
+    &--small { width: auto; min-height: 38px; padding: 6px 8px; font-size: 14px; }
+  }
+
+  &__check {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    min-height: 44px;
+    font-size: 15px;
+
+    input { width: 18px; height: 18px; accent-color: ui(heading, #0f2a44); }
+  }
+
+  &__count {
+    margin: 0 0 0 auto;
+    min-height: 44px;
+    display: flex;
+    gap: 0.3em;
+    align-items: center;
+    font-size: 14px;
+    color: ui(muted, #4a5563);
+  }
+
+  &__intro,
+  &__empty,
+  &__sources {
+    margin: 0 0 24px;
+    font-size: 15px;
+    color: ui(muted, #4a5563);
+
+    a { color: ui(link, #0f2a44); }
+  }
+
+  &__sources { margin-top: 32px; font-size: 14px; }
+
+  &__month { margin-bottom: 40px; }
+
+  // Doubled class: stronger than the theme's .c-prose h2/h3, as the block sits in page content.
+  &__month-title.c-race-calendar__month-title {
+    margin: 0 0 14px;
+    padding-bottom: 10px;
+    font-size: 26px;
+    color: ui(heading, #0f2a44);
+    border-bottom: 3px solid ui(accent, #8cd600);
+  }
+
+  &__list {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__race {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr) minmax(200px, 260px);
+    gap: 18px;
+    align-items: start;
+    padding: 18px 20px;
+    background: ui(card--background, #fff);
+    border: ui(card--border, 1px solid #e3ded3);
+    border-radius: ui(card--radius, 10px);
+
+    &--club { box-shadow: inset 5px 0 0 ui(accent, #8cd600); }
+    &.is-going { outline: 2px solid ui(accent, #8cd600); outline-offset: -2px; }
+
+    @media (max-width: 760px) {
+      grid-template-columns: 52px minmax(0, 1fr);
+      gap: 12px 14px;
+      padding: 14px;
+
+      .c-race-calendar__side { grid-column: 1 / -1; }
+    }
+  }
+
+  &__date {
+    display: grid;
+    place-items: center;
+    align-content: center;
+    min-height: 64px;
+    padding: 6px;
+    color: ui(band--text, #fff);
+    background: ui(band--background, #0f2a44);
+    border-radius: 8px;
+    text-align: center;
+  }
+
+  &__day { font-size: 20px; font-weight: 800; line-height: 1.1; }
+
+  &__weekday {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: ui(band--label, #8cd600);
+  }
+
+  &__body > * + * { margin-top: 6px; }
+
+  &__name.c-race-calendar__name {
+    margin: 0;
+    font-size: 20px;
+    overflow-wrap: anywhere;
+
+    @media (max-width: 760px) { font-size: 17px; }
+    line-height: 1.3;
+    color: ui(heading, #0f2a44);
+  }
+
+  &__badge {
+    display: inline-block;
+    margin-right: 6px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    vertical-align: 3px;
+    color: #111;
+    background: ui(accent, #8cd600);
+    border-radius: 999px;
+  }
+
+  &__meta { margin-bottom: 0; font-size: 15px; color: ui(muted, #4a5563); }
+
+  &__distances {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__distance {
+    padding: 3px 9px;
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    border: 1px solid ui(rule, #e3ded3);
+    border-radius: 999px;
+  }
+
+  &__note {
+    margin-bottom: 0;
+    padding: 6px 10px;
+    font-size: 14px;
+    background: color-mix(in srgb, ui(accent, #8cd600) 16%, transparent);
+    border-radius: 6px;
+  }
+
+  &__club { margin-bottom: 0; font-size: 14px; font-weight: 600; color: ui(label, #1c4d7a); }
+
+  &__side {
+    display: grid;
+    gap: 10px;
+    justify-items: start;
+  }
+
+  &__status {
+    display: inline-block;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border-radius: 999px;
+    background: #eceae4;
+    color: #4a5563;
+
+    &--open { background: #dff5c4; color: #245a00; }
+    &--soon { background: #fff1c2; color: #6b4e00; }
+    &--closed { background: #f1e3e3; color: #7a2323; }
+  }
+
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    margin: 0;
+    font-size: 14px;
+  }
+
+  &__link {
+    font-weight: 600;
+    color: ui(link, #0f2a44);
+  }
+
+  &__signup {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  &__button {
+    min-height: 38px;
+    padding: 8px 14px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    color: ui(button--text, #fff);
+    background: ui(button--background, #0f2a44);
+    border: 0;
+    border-radius: ui(button--radius, 6px);
+    cursor: pointer;
+
+    &[aria-pressed='true'] { color: #111; background: ui(accent, #8cd600); }
+    &:disabled { opacity: 0.6; cursor: wait; }
+  }
+
+  &--compact &__race { padding: 12px 14px; }
+  &--compact &__distances,
+  &--compact &__meta { display: none; }
+
+  [hidden] { display: none !important; }
+}
