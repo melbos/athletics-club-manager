@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       Athletics Membership and Race Calendar
- * Plugin URI:        https://github.com/melbos/athletics-club-manager
+ * Plugin URI:        https://github.com/melbos/athletics-membership-race-calendar
  * Description:       Membership and a race calendar for running and athletics clubs: an online application form, approval, member profiles, membership fees, a public member list, and a race calendar where members tell the club which races they go to.
  * Version:           1.0.0
  * Requires at least: 6.7

@@ -21,7 +21,7 @@ msgstr ""
 
 #. Plugin URI of the plugin
 #: athletics-membership-race-calendar.php
-msgid "https://github.com/melbos/athletics-club-manager"
+msgid "https://github.com/melbos/athletics-membership-race-calendar"
 msgstr ""
 
 #. Description of the plugin
