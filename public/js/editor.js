@@ -11,19 +11,19 @@
 	const { __ } = wp.i18n;
 
 	const LABELS = {
-		card: __( 'Card', 'athletics-club-manager' ),
-		plain: __( 'Plain', 'athletics-club-manager' ),
-		table: __( 'Table', 'athletics-club-manager' ),
-		grid: __( 'Card grid', 'athletics-club-manager' ),
-		list: __( 'List', 'athletics-club-manager' ),
-		compact: __( 'Compact', 'athletics-club-manager' ),
+		card: __( 'Card', 'athletics-membership-race-calendar' ),
+		plain: __( 'Plain', 'athletics-membership-race-calendar' ),
+		table: __( 'Table', 'athletics-membership-race-calendar' ),
+		grid: __( 'Card grid', 'athletics-membership-race-calendar' ),
+		list: __( 'List', 'athletics-membership-race-calendar' ),
+		compact: __( 'Compact', 'athletics-membership-race-calendar' ),
 	};
 
 	const names = [
-		'athletics-club-manager/registration',
-		'athletics-club-manager/profile',
-		'athletics-club-manager/member-list',
-		'athletics-club-manager/race-calendar',
+		'athletics-membership-race-calendar/registration',
+		'athletics-membership-race-calendar/profile',
+		'athletics-membership-race-calendar/member-list',
+		'athletics-membership-race-calendar/race-calendar',
 	];
 
 	names.forEach( ( name ) => {
@@ -41,23 +41,23 @@
 						null,
 						el(
 							PanelBody,
-							{ title: __( 'Variant', 'athletics-club-manager' ) },
+							{ title: __( 'Variant', 'athletics-membership-race-calendar' ) },
 							variants.length > 1 &&
 								el( SelectControl, {
-									label: __( 'Block style', 'athletics-club-manager' ),
+									label: __( 'Block style', 'athletics-membership-race-calendar' ),
 									value: attributes.variant,
 									options: variants.map( ( v ) => ( { value: v, label: LABELS[ v ] || v } ) ),
 									onChange: ( variant ) => setAttributes( { variant } ),
 								} ),
 							'showFilters' in attributes &&
 								el( ToggleControl, {
-									label: __( 'Show filters', 'athletics-club-manager' ),
+									label: __( 'Show filters', 'athletics-membership-race-calendar' ),
 									checked: attributes.showFilters,
 									onChange: ( showFilters ) => setAttributes( { showFilters } ),
 								} ),
 							'months' in attributes &&
 								el( wp.components.RangeControl, {
-									label: __( 'Months ahead (0 = as in the settings)', 'athletics-club-manager' ),
+									label: __( 'Months ahead (0 = as in the settings)', 'athletics-membership-race-calendar' ),
 									value: attributes.months,
 									min: 0,
 									max: 24,
@@ -65,7 +65,7 @@
 								} ),
 							'showCategory' in attributes &&
 								el( ToggleControl, {
-									label: __( 'Show age category', 'athletics-club-manager' ),
+									label: __( 'Show age category', 'athletics-membership-race-calendar' ),
 									checked: attributes.showCategory,
 									onChange: ( showCategory ) => setAttributes( { showCategory } ),
 								} )

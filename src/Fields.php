@@ -26,8 +26,8 @@ final class Fields {
 	 */
 	public static function membership_types(): array {
 		return array(
-			'active'  => __( 'Employed', 'athletics-club-manager' ),
-			'reduced' => __( 'Retired or additional family member', 'athletics-club-manager' ),
+			'active'  => __( 'Employed', 'athletics-membership-race-calendar' ),
+			'reduced' => __( 'Retired or additional family member', 'athletics-membership-race-calendar' ),
 		);
 	}
 
@@ -36,8 +36,8 @@ final class Fields {
 	 */
 	public static function genders(): array {
 		return array(
-			'F' => __( 'Female', 'athletics-club-manager' ),
-			'M' => __( 'Male', 'athletics-club-manager' ),
+			'F' => __( 'Female', 'athletics-membership-race-calendar' ),
+			'M' => __( 'Male', 'athletics-membership-race-calendar' ),
 		);
 	}
 
@@ -48,15 +48,15 @@ final class Fields {
 	 */
 	public static function profile(): array {
 		return array(
-			'first_name'     => array( 'label' => __( 'First name', 'athletics-club-manager' ), 'type' => 'text', 'required' => true, 'autocomplete' => 'given-name', 'core' => true ),
-			'last_name'      => array( 'label' => __( 'Last name', 'athletics-club-manager' ), 'type' => 'text', 'required' => true, 'autocomplete' => 'family-name', 'core' => true ),
-			'athclub_birth_date' => array( 'label' => __( 'Date of birth', 'athletics-club-manager' ), 'type' => 'date', 'required' => true, 'autocomplete' => 'bday' ),
-			'athclub_gender'     => array( 'label' => __( 'Gender', 'athletics-club-manager' ), 'type' => 'select', 'required' => true, 'options' => self::genders() ),
-			'athclub_oib'        => array( 'label' => __( 'Personal ID number', 'athletics-club-manager' ), 'type' => 'oib', 'required' => true ),
-			'athclub_phone'      => array( 'label' => __( 'Phone', 'athletics-club-manager' ), 'type' => 'tel', 'required' => true, 'autocomplete' => 'tel' ),
-			'athclub_address'    => array( 'label' => __( 'Address', 'athletics-club-manager' ), 'type' => 'text', 'required' => true, 'autocomplete' => 'street-address' ),
-			'athclub_city'       => array( 'label' => __( 'Town', 'athletics-club-manager' ), 'type' => 'text', 'required' => true, 'autocomplete' => 'address-level2' ),
-			'athclub_public'     => array( 'label' => __( 'My name and age category may be shown in the member list on the club\'s website.', 'athletics-club-manager' ), 'type' => 'checkbox' ),
+			'first_name'     => array( 'label' => __( 'First name', 'athletics-membership-race-calendar' ), 'type' => 'text', 'required' => true, 'autocomplete' => 'given-name', 'core' => true ),
+			'last_name'      => array( 'label' => __( 'Last name', 'athletics-membership-race-calendar' ), 'type' => 'text', 'required' => true, 'autocomplete' => 'family-name', 'core' => true ),
+			'athclub_birth_date' => array( 'label' => __( 'Date of birth', 'athletics-membership-race-calendar' ), 'type' => 'date', 'required' => true, 'autocomplete' => 'bday' ),
+			'athclub_gender'     => array( 'label' => __( 'Gender', 'athletics-membership-race-calendar' ), 'type' => 'select', 'required' => true, 'options' => self::genders() ),
+			'athclub_oib'        => array( 'label' => __( 'Personal ID number', 'athletics-membership-race-calendar' ), 'type' => 'oib', 'required' => true ),
+			'athclub_phone'      => array( 'label' => __( 'Phone', 'athletics-membership-race-calendar' ), 'type' => 'tel', 'required' => true, 'autocomplete' => 'tel' ),
+			'athclub_address'    => array( 'label' => __( 'Address', 'athletics-membership-race-calendar' ), 'type' => 'text', 'required' => true, 'autocomplete' => 'street-address' ),
+			'athclub_city'       => array( 'label' => __( 'Town', 'athletics-membership-race-calendar' ), 'type' => 'text', 'required' => true, 'autocomplete' => 'address-level2' ),
+			'athclub_public'     => array( 'label' => __( 'My name and age category may be shown in the member list on the club\'s website.', 'athletics-membership-race-calendar' ), 'type' => 'checkbox' ),
 		);
 	}
 
@@ -105,26 +105,26 @@ final class Fields {
 		foreach ( self::profile() as $key => $field ) {
 			if ( ! empty( $field['required'] ) && '' === ( $v[ $key ] ?? '' ) ) {
 				/* translators: %s: field label, e.g. "Telefon". */
-				$errors[ $key ] = sprintf( __( 'Please fill in: %s.', 'athletics-club-manager' ), $field['label'] );
+				$errors[ $key ] = sprintf( __( 'Please fill in: %s.', 'athletics-membership-race-calendar' ), $field['label'] );
 			}
 		}
 		if ( ! isset( $errors['athclub_birth_date'] ) && ! self::is_valid_birth_date( $v['athclub_birth_date'] ?? '' ) ) {
-			$errors['athclub_birth_date'] = __( 'The date of birth is not valid.', 'athletics-club-manager' );
+			$errors['athclub_birth_date'] = __( 'The date of birth is not valid.', 'athletics-membership-race-calendar' );
 		}
 		if ( ! isset( $errors['athclub_gender'] ) && ! isset( self::genders()[ $v['athclub_gender'] ?? '' ] ) ) {
-			$errors['athclub_gender'] = __( 'Please choose a gender.', 'athletics-club-manager' );
+			$errors['athclub_gender'] = __( 'Please choose a gender.', 'athletics-membership-race-calendar' );
 		}
 		if ( ! isset( $errors['athclub_oib'] ) && self::croatian_id() && ! self::is_valid_oib( $v['athclub_oib'] ?? '' ) ) {
-			$errors['athclub_oib'] = __( 'The personal ID number is not valid.', 'athletics-club-manager' );
+			$errors['athclub_oib'] = __( 'The personal ID number is not valid.', 'athletics-membership-race-calendar' );
 		}
 		if ( ! isset( $errors['athclub_phone'] ) && strlen( (string) preg_replace( '/\D+/', '', $v['athclub_phone'] ?? '' ) ) < 6 ) {
-			$errors['athclub_phone'] = __( 'The phone number is not valid.', 'athletics-club-manager' );
+			$errors['athclub_phone'] = __( 'The phone number is not valid.', 'athletics-membership-race-calendar' );
 		}
 		if ( array_key_exists( 'email', $v ) && ! is_email( $v['email'] ) ) {
-			$errors['email'] = __( 'Please enter a valid email address.', 'athletics-club-manager' );
+			$errors['email'] = __( 'Please enter a valid email address.', 'athletics-membership-race-calendar' );
 		}
 		if ( array_key_exists( 'type', $v ) && '' === $v['type'] ) {
-			$errors['type'] = __( 'Please choose a membership type.', 'athletics-club-manager' );
+			$errors['type'] = __( 'Please choose a membership type.', 'athletics-membership-race-calendar' );
 		}
 		return $errors;
 	}

@@ -1,4 +1,4 @@
-=== Athletics Club Manager ===
+=== Athletics Membership and Race Calendar ===
 Contributors: mebo
 Tags: running, club, membership, members, events
 Requires at least: 6.7
@@ -12,7 +12,7 @@ Membership and a race calendar for running and athletics clubs: applications, me
 
 == Description ==
 
-Athletics Club Manager runs the paperwork of a recreational running or athletics club on its own WordPress site.
+Athletics Membership and Race Calendar runs the paperwork of a recreational running or athletics club on its own WordPress site.
 
 **Membership**
 
@@ -37,7 +37,7 @@ The plugin knows five Croatian race portals. The club can add any other portal t
 
 * an iCalendar feed (.ics),
 * a web page with schema.org events (JSON-LD),
-* another club site running Athletics Club Manager (its race API).
+* another club site running Athletics Membership and Race Calendar (its race API).
 
 The blocks take their colours from the theme, and each has variants (card, plain, table, list) chosen in the block's Variant panel.
 

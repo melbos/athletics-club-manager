@@ -90,14 +90,14 @@ final class Api implements Registrable {
 	/** Signing up and withdrawing: only club members, and only for a race in the public calendar. */
 	public function can_sign_up( \WP_REST_Request $request ): bool|\WP_Error {
 		if ( ! Members::is_member( get_current_user_id() ) ) {
-			return new \WP_Error( 'athclub_not_member', __( 'Only logged-in club members can sign up for a race.', 'athletics-club-manager' ), array( 'status' => rest_authorization_required_code() ) );
+			return new \WP_Error( 'athclub_not_member', __( 'Only logged-in club members can sign up for a race.', 'athletics-membership-race-calendar' ), array( 'status' => rest_authorization_required_code() ) );
 		}
 		return Races::is_listed( (int) $request['id'] ) ? true : self::no_race();
 	}
 
 	/** The same answer for a race that does not exist, is not published or is hidden. */
 	private static function no_race(): \WP_Error {
-		return new \WP_Error( 'athclub_no_race', __( 'The race does not exist.', 'athletics-club-manager' ), array( 'status' => 404 ) );
+		return new \WP_Error( 'athclub_no_race', __( 'The race does not exist.', 'athletics-membership-race-calendar' ), array( 'status' => 404 ) );
 	}
 
 	public function list( \WP_REST_Request $request ): \WP_REST_Response {

@@ -44,7 +44,7 @@ final class Profile implements Registrable {
 		self::$state['values'] = $values;
 
 		if ( ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['athclub_profile_nonce'] ) ), self::ACTION ) ) {
-			self::$state['errors'] = array( 'form' => __( 'The form has expired. Please check the details and save again.', 'athletics-club-manager' ) );
+			self::$state['errors'] = array( 'form' => __( 'The form has expired. Please check the details and save again.', 'athletics-membership-race-calendar' ) );
 			return;
 		}
 		$errors = Fields::validate( $values );

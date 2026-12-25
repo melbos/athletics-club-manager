@@ -37,11 +37,11 @@ final class UserProfile implements Registrable {
 		$fields = array_diff_key( Fields::profile(), array_flip( array( 'first_name', 'last_name' ) ) );
 		wp_nonce_field( 'athclub_user_profile', 'athclub_user_profile_nonce' );
 		?>
-		<h2><?php esc_html_e( 'Club member details', 'athletics-club-manager' ); ?></h2>
+		<h2><?php esc_html_e( 'Club member details', 'athletics-membership-race-calendar' ); ?></h2>
 		<table class="form-table" role="presentation"><tbody>
 			<?php foreach ( $fields as $key => $field ) : ?>
 				<tr>
-					<th><label for="athclub-<?php echo esc_attr( $key ); ?>"><?php echo esc_html( 'checkbox' === $field['type'] ? __( 'Public member list', 'athletics-club-manager' ) : $field['label'] ); ?></label></th>
+					<th><label for="athclub-<?php echo esc_attr( $key ); ?>"><?php echo esc_html( 'checkbox' === $field['type'] ? __( 'Public member list', 'athletics-membership-race-calendar' ) : $field['label'] ); ?></label></th>
 					<td>
 						<?php if ( 'select' === $field['type'] ) : ?>
 							<select id="athclub-<?php echo esc_attr( $key ); ?>" name="acm[<?php echo esc_attr( $key ); ?>]">
@@ -58,7 +58,7 @@ final class UserProfile implements Registrable {
 				</tr>
 			<?php endforeach; ?>
 			<tr>
-				<th><?php esc_html_e( 'Membership type', 'athletics-club-manager' ); ?></th>
+				<th><?php esc_html_e( 'Membership type', 'athletics-membership-race-calendar' ); ?></th>
 				<td>
 					<?php if ( $club ) : ?>
 						<select name="athclub_club[type]">
@@ -72,22 +72,22 @@ final class UserProfile implements Registrable {
 				</td>
 			</tr>
 			<?php if ( $club ) : ?>
-				<tr><th><?php esc_html_e( 'Status', 'athletics-club-manager' ); ?></th><td>
+				<tr><th><?php esc_html_e( 'Status', 'athletics-membership-race-calendar' ); ?></th><td>
 					<select name="athclub_club[status]">
-						<option value="<?php echo esc_attr( Members::STATUS_ACTIVE ); ?>"<?php selected( Members::STATUS_ACTIVE, $m['status'] ); ?>><?php esc_html_e( 'Active member', 'athletics-club-manager' ); ?></option>
-						<option value="<?php echo esc_attr( Members::STATUS_FORMER ); ?>"<?php selected( Members::STATUS_FORMER, $m['status'] ); ?>><?php esc_html_e( 'Former member', 'athletics-club-manager' ); ?></option>
+						<option value="<?php echo esc_attr( Members::STATUS_ACTIVE ); ?>"<?php selected( Members::STATUS_ACTIVE, $m['status'] ); ?>><?php esc_html_e( 'Active member', 'athletics-membership-race-calendar' ); ?></option>
+						<option value="<?php echo esc_attr( Members::STATUS_FORMER ); ?>"<?php selected( Members::STATUS_FORMER, $m['status'] ); ?>><?php esc_html_e( 'Former member', 'athletics-membership-race-calendar' ); ?></option>
 					</select></td></tr>
-				<tr><th><?php esc_html_e( 'Date joined', 'athletics-club-manager' ); ?></th><td><input type="date" name="athclub_club[joined]" value="<?php echo esc_attr( $m['joined'] ); ?>"></td></tr>
-				<tr><th><?php esc_html_e( 'Date left', 'athletics-club-manager' ); ?></th><td><input type="date" name="athclub_club[left]" value="<?php echo esc_attr( $m['left'] ); ?>"></td></tr>
+				<tr><th><?php esc_html_e( 'Date joined', 'athletics-membership-race-calendar' ); ?></th><td><input type="date" name="athclub_club[joined]" value="<?php echo esc_attr( $m['joined'] ); ?>"></td></tr>
+				<tr><th><?php esc_html_e( 'Date left', 'athletics-membership-race-calendar' ); ?></th><td><input type="date" name="athclub_club[left]" value="<?php echo esc_attr( $m['left'] ); ?>"></td></tr>
 			<?php else : ?>
-				<tr><th><?php esc_html_e( 'Member since', 'athletics-club-manager' ); ?></th><td><?php echo esc_html( $m['joined'] ? mysql2date( get_option( 'date_format' ), $m['joined'] ) : '' ); ?></td></tr>
+				<tr><th><?php esc_html_e( 'Member since', 'athletics-membership-race-calendar' ); ?></th><td><?php echo esc_html( $m['joined'] ? mysql2date( get_option( 'date_format' ), $m['joined'] ) : '' ); ?></td></tr>
 			<?php endif; ?>
 		</tbody></table>
 
-		<h2><?php esc_html_e( 'Fee payments', 'athletics-club-manager' ); ?></h2>
+		<h2><?php esc_html_e( 'Fee payments', 'athletics-membership-race-calendar' ); ?></h2>
 		<?php self::payments_table( $user->ID ); ?>
 		<?php if ( $club ) : ?>
-			<p><a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=athclub-payments&user=' . $user->ID ) ); ?>"><?php esc_html_e( 'Record payment', 'athletics-club-manager' ); ?></a></p>
+			<p><a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=athclub-payments&user=' . $user->ID ) ); ?>"><?php esc_html_e( 'Record payment', 'athletics-membership-race-calendar' ); ?></a></p>
 		<?php endif; ?>
 		<?php
 	}
@@ -100,14 +100,14 @@ final class UserProfile implements Registrable {
 		?>
 		<table class="<?php echo esc_attr( $class ); ?>">
 			<thead><tr>
-				<th><?php esc_html_e( 'Year', 'athletics-club-manager' ); ?></th>
-				<th><?php esc_html_e( 'Amount', 'athletics-club-manager' ); ?></th>
-				<th><?php esc_html_e( 'Payment date', 'athletics-club-manager' ); ?></th>
-				<th><?php esc_html_e( 'Note', 'athletics-club-manager' ); ?></th>
+				<th><?php esc_html_e( 'Year', 'athletics-membership-race-calendar' ); ?></th>
+				<th><?php esc_html_e( 'Amount', 'athletics-membership-race-calendar' ); ?></th>
+				<th><?php esc_html_e( 'Payment date', 'athletics-membership-race-calendar' ); ?></th>
+				<th><?php esc_html_e( 'Note', 'athletics-membership-race-calendar' ); ?></th>
 			</tr></thead>
 			<tbody>
 			<?php if ( ! $payments ) : ?>
-				<tr><td colspan="4"><?php esc_html_e( 'No payments recorded yet.', 'athletics-club-manager' ); ?></td></tr>
+				<tr><td colspan="4"><?php esc_html_e( 'No payments recorded yet.', 'athletics-membership-race-calendar' ); ?></td></tr>
 			<?php endif; ?>
 			<?php foreach ( $payments as $p ) : ?>
 				<tr>

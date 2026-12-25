@@ -16,8 +16,8 @@ defined( 'ABSPATH' ) || exit;
 
 final class Blocks implements Registrable {
 
-	public const EDITOR_HANDLE = 'athletics-club-manager-editor';
-	public const STYLE_HANDLE  = 'athletics-club-manager';
+	public const EDITOR_HANDLE = 'athletics-membership-race-calendar-editor';
+	public const STYLE_HANDLE  = 'athletics-membership-race-calendar';
 
 	public function register(): void {
 		add_action( 'init', array( $this, 'register_blocks' ) );
@@ -34,7 +34,7 @@ final class Blocks implements Registrable {
 			(string) filemtime( $dir . 'public/js/editor.js' ),
 			array( 'in_footer' => true )
 		);
-		wp_set_script_translations( self::EDITOR_HANDLE, 'athletics-club-manager', $dir . 'languages' );
+		wp_set_script_translations( self::EDITOR_HANDLE, 'athletics-membership-race-calendar', $dir . 'languages' );
 		wp_register_style( self::STYLE_HANDLE, $url . 'public/css/club-members.css', array(), (string) filemtime( $dir . 'public/css/club-members.css' ) );
 
 		foreach ( glob( $dir . 'blocks/*/block.json' ) ?: array() as $file ) {
@@ -72,7 +72,7 @@ final class Blocks implements Registrable {
 		} else {
 			$label = sprintf( '<label class="c-form__label" for="%s">%s%s</label>', esc_attr( $id ), esc_html( $field['label'] ), $required ? ' <span class="c-form__required" aria-hidden="true">*</span>' : '' );
 			if ( 'select' === $field['type'] ) {
-				$options = '<option value="">' . esc_html__( '– choose –', 'athletics-club-manager' ) . '</option>';
+				$options = '<option value="">' . esc_html__( '– choose –', 'athletics-membership-race-calendar' ) . '</option>';
 				foreach ( (array) $field['options'] as $option => $text ) {
 					$options .= sprintf( '<option value="%s"%s>%s</option>', esc_attr( (string) $option ), selected( (string) $option, $value, false ), esc_html( (string) $text ) );
 				}

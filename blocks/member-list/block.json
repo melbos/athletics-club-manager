@@ -1,7 +1,7 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "athletics-club-manager/member-list",
+	"name": "athletics-membership-race-calendar/member-list",
 	"title": "Member list",
 	"category": "athletics-club",
 	"icon": "groups",
@@ -10,7 +10,7 @@
 		"members",
 		"runners"
 	],
-	"textdomain": "athletics-club-manager",
+	"textdomain": "athletics-membership-race-calendar",
 	"attributes": {
 		"variant": {
 			"type": "string",
@@ -32,7 +32,7 @@
 			"wide"
 		]
 	},
-	"editorScript": "athletics-club-manager-editor",
-	"style": "athletics-club-manager",
+	"editorScript": "athletics-membership-race-calendar-editor",
+	"style": "athletics-membership-race-calendar",
 	"render": "file:./render.php"
 }

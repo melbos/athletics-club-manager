@@ -35,14 +35,14 @@ final class Races implements Registrable {
 			self::POST_TYPE,
 			array(
 				'labels'          => array(
-					'name'          => __( 'Races', 'athletics-club-manager' ),
-					'singular_name' => __( 'Race', 'athletics-club-manager' ),
-					'menu_name'     => __( 'Race calendar', 'athletics-club-manager' ),
-					'add_new_item'  => __( 'Add race', 'athletics-club-manager' ),
-					'edit_item'     => __( 'Edit race', 'athletics-club-manager' ),
-					'all_items'     => __( 'All races', 'athletics-club-manager' ),
-					'search_items'  => __( 'Search races', 'athletics-club-manager' ),
-					'not_found'     => __( 'No races.', 'athletics-club-manager' ),
+					'name'          => __( 'Races', 'athletics-membership-race-calendar' ),
+					'singular_name' => __( 'Race', 'athletics-membership-race-calendar' ),
+					'menu_name'     => __( 'Race calendar', 'athletics-membership-race-calendar' ),
+					'add_new_item'  => __( 'Add race', 'athletics-membership-race-calendar' ),
+					'edit_item'     => __( 'Edit race', 'athletics-membership-race-calendar' ),
+					'all_items'     => __( 'All races', 'athletics-membership-race-calendar' ),
+					'search_items'  => __( 'Search races', 'athletics-membership-race-calendar' ),
+					'not_found'     => __( 'No races.', 'athletics-membership-race-calendar' ),
 				),
 				'public'          => false,
 				'show_ui'         => true,
@@ -142,10 +142,10 @@ final class Races implements Registrable {
 	/** Words for the statuses. */
 	public static function status_label( string $status ): string {
 		return match ( $status ) {
-			RaceData::OPEN   => __( 'Registration open', 'athletics-club-manager' ),
-			RaceData::CLOSED => __( 'Registration closed', 'athletics-club-manager' ),
-			RaceData::SOON   => __( 'Registration soon', 'athletics-club-manager' ),
-			default          => __( 'Check on the portal', 'athletics-club-manager' ),
+			RaceData::OPEN   => __( 'Registration open', 'athletics-membership-race-calendar' ),
+			RaceData::CLOSED => __( 'Registration closed', 'athletics-membership-race-calendar' ),
+			RaceData::SOON   => __( 'Registration soon', 'athletics-membership-race-calendar' ),
+			default          => __( 'Check on the portal', 'athletics-membership-race-calendar' ),
 		};
 	}
 }

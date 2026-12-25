@@ -35,7 +35,7 @@ final class Install {
 		dbDelta( Races\Signups::schema() );
 
 		if ( ! get_role( Members::ROLE ) ) {
-			add_role( Members::ROLE, __( 'Club member', 'athletics-club-manager' ), array( 'read' => true ) );
+			add_role( Members::ROLE, __( 'Club member', 'athletics-membership-race-calendar' ), array( 'read' => true ) );
 		}
 		get_role( 'administrator' )?->add_cap( self::CAPABILITY );
 

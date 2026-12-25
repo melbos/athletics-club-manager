@@ -42,9 +42,9 @@ final class CustomSource extends Source {
 	 */
 	public static function formats(): array {
 		return array(
-			self::ICAL    => __( 'iCalendar feed (.ics)', 'athletics-club-manager' ),
-			self::JSON_LD => __( 'Web page with schema.org events', 'athletics-club-manager' ),
-			self::ATHCLUB => __( 'Another site with Athletics Club Manager', 'athletics-club-manager' ),
+			self::ICAL    => __( 'iCalendar feed (.ics)', 'athletics-membership-race-calendar' ),
+			self::JSON_LD => __( 'Web page with schema.org events', 'athletics-membership-race-calendar' ),
+			self::ATHCLUB => __( 'Another site with Athletics Membership and Race Calendar', 'athletics-membership-race-calendar' ),
 		);
 	}
 

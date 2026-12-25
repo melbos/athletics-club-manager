@@ -38,7 +38,7 @@ final class Applications implements Registrable {
 		register_post_type(
 			self::POST_TYPE,
 			array(
-				'label'           => __( 'Membership applications', 'athletics-club-manager' ),
+				'label'           => __( 'Membership applications', 'athletics-membership-race-calendar' ),
 				'public'          => false,
 				'show_ui'         => false,
 				'rewrite'         => false,
@@ -67,7 +67,7 @@ final class Applications implements Registrable {
 
 		// A cached page can hold a form older than its nonce: keep what was typed, ask again.
 		if ( ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['athclub_apply_nonce'] ) ), self::ACTION ) ) {
-			self::$state['errors'] = array( 'form' => __( 'The form has expired. Please check your details and send it again.', 'athletics-club-manager' ) );
+			self::$state['errors'] = array( 'form' => __( 'The form has expired. Please check your details and send it again.', 'athletics-membership-race-calendar' ) );
 			return;
 		}
 
@@ -79,10 +79,10 @@ final class Applications implements Registrable {
 
 		$errors = Fields::validate( $values );
 		if ( '1' !== $values['consent'] ) {
-			$errors['consent'] = __( 'Your consent to the processing of your data is needed to apply.', 'athletics-club-manager' );
+			$errors['consent'] = __( 'Your consent to the processing of your data is needed to apply.', 'athletics-membership-race-calendar' );
 		}
 		if ( ! isset( $errors['email'] ) && email_exists( $values['email'] ) ) {
-			$errors['email'] = __( 'An account with this email already exists. Log in or contact the club.', 'athletics-club-manager' );
+			$errors['email'] = __( 'An account with this email already exists. Log in or contact the club.', 'athletics-membership-race-calendar' );
 		}
 		if ( $errors ) {
 			self::$state['errors'] = $errors;
@@ -92,7 +92,7 @@ final class Applications implements Registrable {
 		$limit_key = 'athclub_apply_' . md5( sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ?? '' ) ) . wp_salt() );
 		$count     = (int) get_transient( $limit_key );
 		if ( $count >= self::HOURLY_LIMIT ) {
-			self::$state['errors'] = array( 'form' => __( 'Too many applications were sent from your connection. Try again in an hour or contact the club.', 'athletics-club-manager' ) );
+			self::$state['errors'] = array( 'form' => __( 'Too many applications were sent from your connection. Try again in an hour or contact the club.', 'athletics-membership-race-calendar' ) );
 			return;
 		}
 
@@ -100,7 +100,7 @@ final class Applications implements Registrable {
 		if ( ! self::pending_for( $values['email'] ) ) {
 			$id = self::create( $values );
 			if ( ! $id ) {
-				self::$state['errors'] = array( 'form' => __( 'The application was not saved. Try again or contact the club.', 'athletics-club-manager' ) );
+				self::$state['errors'] = array( 'form' => __( 'The application was not saved. Try again or contact the club.', 'athletics-membership-race-calendar' ) );
 				return;
 			}
 			set_transient( $limit_key, $count + 1, HOUR_IN_SECONDS );
@@ -144,10 +144,10 @@ final class Applications implements Registrable {
 	public static function approve( int $id ) {
 		$v = self::values( $id );
 		if ( ! $v || self::POST_TYPE !== get_post_type( $id ) ) {
-			return new \WP_Error( 'athclub_missing', __( 'The application does not exist.', 'athletics-club-manager' ) );
+			return new \WP_Error( 'athclub_missing', __( 'The application does not exist.', 'athletics-membership-race-calendar' ) );
 		}
 		if ( email_exists( $v['email'] ) ) {
-			return new \WP_Error( 'athclub_email', __( 'An account with the application\'s email already exists.', 'athletics-club-manager' ) );
+			return new \WP_Error( 'athclub_email', __( 'An account with the application\'s email already exists.', 'athletics-membership-race-calendar' ) );
 		}
 		$user_id = wp_insert_user(
 			array(

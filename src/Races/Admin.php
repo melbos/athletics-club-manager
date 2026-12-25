@@ -26,8 +26,8 @@ final class Admin implements Registrable {
 	}
 
 	public function boxes(): void {
-		add_meta_box( 'athclub-race', __( 'Race details', 'athletics-club-manager' ), array( $this, 'box' ), Races::POST_TYPE, 'normal', 'high' );
-		add_meta_box( 'athclub-race-members', __( 'Members going', 'athletics-club-manager' ), array( $this, 'members_box' ), Races::POST_TYPE, 'side' );
+		add_meta_box( 'athclub-race', __( 'Race details', 'athletics-membership-race-calendar' ), array( $this, 'box' ), Races::POST_TYPE, 'normal', 'high' );
+		add_meta_box( 'athclub-race-members', __( 'Members going', 'athletics-membership-race-calendar' ), array( $this, 'members_box' ), Races::POST_TYPE, 'side' );
 	}
 
 	public function box( \WP_Post $post ): void {
@@ -37,32 +37,32 @@ final class Admin implements Registrable {
 			printf( '<tr><th scope="row">%s</th><td>%s</td></tr>', esc_html( $label ), $html ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		};
 		echo '<table class="form-table" role="presentation"><tbody>';
-		$row( __( 'Date', 'athletics-club-manager' ), sprintf( '<input type="date" name="athclub_race[date]" value="%s" required> – <input type="date" name="athclub_race[end_date]" value="%s"> <span class="description">%s</span>', esc_attr( $r['date'] ), esc_attr( $r['end_date'] ), esc_html__( 'second date only for races over several days', 'athletics-club-manager' ) ) );
-		$row( __( 'Town', 'athletics-club-manager' ), sprintf( '<input type="text" class="regular-text" name="athclub_race[place]" value="%s">', esc_attr( $r['place'] ) ) );
-		$row( __( 'Type', 'athletics-club-manager' ), sprintf( '<input type="text" class="regular-text" name="athclub_race[kind]" value="%s" placeholder="Cestovna, Trail …">', esc_attr( $r['kind'] ) ) );
-		$row( __( 'Distances', 'athletics-club-manager' ), sprintf( '<input type="text" class="regular-text" name="athclub_race[distances]" value="%s" placeholder="5 km, 10 km, 21,1 km"> <span class="description">%s</span>', esc_attr( implode( '; ', $r['distances'] ) ), esc_html__( 'separated by semicolons', 'athletics-club-manager' ) ) );
+		$row( __( 'Date', 'athletics-membership-race-calendar' ), sprintf( '<input type="date" name="athclub_race[date]" value="%s" required> – <input type="date" name="athclub_race[end_date]" value="%s"> <span class="description">%s</span>', esc_attr( $r['date'] ), esc_attr( $r['end_date'] ), esc_html__( 'second date only for races over several days', 'athletics-membership-race-calendar' ) ) );
+		$row( __( 'Town', 'athletics-membership-race-calendar' ), sprintf( '<input type="text" class="regular-text" name="athclub_race[place]" value="%s">', esc_attr( $r['place'] ) ) );
+		$row( __( 'Type', 'athletics-membership-race-calendar' ), sprintf( '<input type="text" class="regular-text" name="athclub_race[kind]" value="%s" placeholder="Cestovna, Trail …">', esc_attr( $r['kind'] ) ) );
+		$row( __( 'Distances', 'athletics-membership-race-calendar' ), sprintf( '<input type="text" class="regular-text" name="athclub_race[distances]" value="%s" placeholder="5 km, 10 km, 21,1 km"> <span class="description">%s</span>', esc_attr( implode( '; ', $r['distances'] ) ), esc_html__( 'separated by semicolons', 'athletics-membership-race-calendar' ) ) );
 		$options = '';
 		foreach ( array( RaceData::OPEN, RaceData::SOON, RaceData::CLOSED, RaceData::UNKNOWN ) as $status ) {
 			$options .= sprintf( '<option value="%s"%s>%s</option>', esc_attr( $status ), selected( $status, $r['status'], false ), esc_html( Races::status_label( $status ) ) );
 		}
-		$row( __( 'Applications', 'athletics-club-manager' ), '<select name="athclub_race[status]">' . $options . '</select>' );
-		$row( __( 'Registration link', 'athletics-club-manager' ), sprintf( '<input type="url" class="regular-text" name="athclub_race[url]" value="%s" placeholder="https://"> <span class="description">%s</span>', esc_attr( $r['links']['club']['url'] ?? '' ), esc_html__( 'for races the club adds itself', 'athletics-club-manager' ) ) );
-		$row( __( 'Club note', 'athletics-club-manager' ), sprintf( '<textarea class="large-text" rows="2" name="athclub_race[note]" placeholder="%s">%s</textarea>', esc_attr__( 'e.g. the club pays the entry fee, shared transport', 'athletics-club-manager' ), esc_textarea( $r['note'] ) ) );
-		$row( __( 'Display', 'athletics-club-manager' ), sprintf( '<label><input type="checkbox" name="athclub_race[club]" value="1"%s> %s</label><br><label><input type="checkbox" name="athclub_race[hidden]" value="1"%s> %s</label>', checked( $r['club'], true, false ), esc_html__( 'Club race (highlighted in the calendar)', 'athletics-club-manager' ), checked( '1', get_post_meta( $post->ID, '_athclub_hidden', true ), false ), esc_html__( 'Hide from the calendar', 'athletics-club-manager' ) ) );
+		$row( __( 'Applications', 'athletics-membership-race-calendar' ), '<select name="athclub_race[status]">' . $options . '</select>' );
+		$row( __( 'Registration link', 'athletics-membership-race-calendar' ), sprintf( '<input type="url" class="regular-text" name="athclub_race[url]" value="%s" placeholder="https://"> <span class="description">%s</span>', esc_attr( $r['links']['club']['url'] ?? '' ), esc_html__( 'for races the club adds itself', 'athletics-membership-race-calendar' ) ) );
+		$row( __( 'Club note', 'athletics-membership-race-calendar' ), sprintf( '<textarea class="large-text" rows="2" name="athclub_race[note]" placeholder="%s">%s</textarea>', esc_attr__( 'e.g. the club pays the entry fee, shared transport', 'athletics-membership-race-calendar' ), esc_textarea( $r['note'] ) ) );
+		$row( __( 'Display', 'athletics-membership-race-calendar' ), sprintf( '<label><input type="checkbox" name="athclub_race[club]" value="1"%s> %s</label><br><label><input type="checkbox" name="athclub_race[hidden]" value="1"%s> %s</label>', checked( $r['club'], true, false ), esc_html__( 'Club race (highlighted in the calendar)', 'athletics-membership-race-calendar' ), checked( '1', get_post_meta( $post->ID, '_athclub_hidden', true ), false ), esc_html__( 'Hide from the calendar', 'athletics-membership-race-calendar' ) ) );
 		echo '</tbody></table>';
 
 		$imported = array_filter( $r['links'], static fn( $l ) => 'club' !== $l['source'] );
 		if ( $imported ) {
-			echo '<p><strong>' . esc_html__( 'On the portals:', 'athletics-club-manager' ) . '</strong> ';
+			echo '<p><strong>' . esc_html__( 'On the portals:', 'athletics-membership-race-calendar' ) . '</strong> ';
 			echo implode( ' · ', array_map( static fn( $l ) => sprintf( '<a href="%s" target="_blank" rel="noopener">%s</a> (%s)', esc_url( $l['url'] ), esc_html( $l['label'] ), esc_html( Races::status_label( $l['status'] ) ) ), $imported ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-			echo '</p><p class="description">' . esc_html__( 'Once you save a race, the daily import no longer changes its details, only its links and registration status.', 'athletics-club-manager' ) . '</p>';
+			echo '</p><p class="description">' . esc_html__( 'Once you save a race, the daily import no longer changes its details, only its links and registration status.', 'athletics-membership-race-calendar' ) . '</p>';
 		}
 	}
 
 	public function members_box( \WP_Post $post ): void {
 		$list = Signups::for_race( $post->ID );
 		if ( ! $list ) {
-			echo '<p>' . esc_html__( 'Nobody from the club yet.', 'athletics-club-manager' ) . '</p>';
+			echo '<p>' . esc_html__( 'Nobody from the club yet.', 'athletics-membership-race-calendar' ) . '</p>';
 			return;
 		}
 		echo '<ol>';
@@ -91,7 +91,7 @@ final class Admin implements Registrable {
 		$links = is_array( $links ) ? $links : array();
 		$url   = esc_url_raw( $v['url'] ?? '' );
 		if ( $url ) {
-			$links['club'] = array( 'source' => 'club', 'label' => __( 'Log in', 'athletics-club-manager' ), 'url' => $url, 'status' => $v['status'] ?? '' );
+			$links['club'] = array( 'source' => 'club', 'label' => __( 'Log in', 'athletics-membership-race-calendar' ), 'url' => $url, 'status' => $v['status'] ?? '' );
 		} else {
 			unset( $links['club'] );
 		}
@@ -114,12 +114,12 @@ final class Admin implements Registrable {
 	public function columns( array $columns ): array {
 		return array(
 			'cb'           => $columns['cb'],
-			'athclub_date'     => __( 'Date', 'athletics-club-manager' ),
-			'title'        => __( 'Race', 'athletics-club-manager' ),
-			'athclub_place'    => __( 'Town', 'athletics-club-manager' ),
-			'athclub_status'   => __( 'Applications', 'athletics-club-manager' ),
-			'athclub_sources'  => __( 'Race portals', 'athletics-club-manager' ),
-			'athclub_members'  => __( 'Members going', 'athletics-club-manager' ),
+			'athclub_date'     => __( 'Date', 'athletics-membership-race-calendar' ),
+			'title'        => __( 'Race', 'athletics-membership-race-calendar' ),
+			'athclub_place'    => __( 'Town', 'athletics-membership-race-calendar' ),
+			'athclub_status'   => __( 'Applications', 'athletics-membership-race-calendar' ),
+			'athclub_sources'  => __( 'Race portals', 'athletics-membership-race-calendar' ),
+			'athclub_members'  => __( 'Members going', 'athletics-membership-race-calendar' ),
 		);
 	}
 
