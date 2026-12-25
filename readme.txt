@@ -53,7 +53,7 @@ Once a day (WP-Cron), and when an admin clicks "Import races now" or runs `wp at
 * **runners.hr**, Croatian running portal. Page read: https://runners.hr/utrke?gdje=&raspon=&kada=. Privacy policy: https://runners.hr/privatnost/
 * **running.hr**, Croatian running portal. Page read: https://running.hr/utrke/. Privacy policy and terms of use: https://running.hr/privacy-policy/
 * **utrka.com**, race registration portal. Page read: https://www.utrka.com/. Terms of participation: https://www.utrka.com/pravila-sudjelovanja/
-* **Tracey Sport**, race timing and registration. Page read: https://www.traceysport.com/eventCalendar. Website: https://www.traceysport.com/
+* **Tracey Sport**, race timing and registration. Page read: https://www.traceysport.com/eventCalendar. Terms of use: https://www.traceysport.com/policies/general-conditions, privacy policy: https://www.traceysport.com/policies/personal-data-protection
 * **Portals the club adds**: the plugin reads the address the club entered, under the terms of that portal.
 
 == Installation ==

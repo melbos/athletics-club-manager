@@ -75,22 +75,29 @@ final class Api implements Registrable {
 				array(
 					'methods'             => \WP_REST_Server::CREATABLE,
 					'callback'            => array( $this, 'signup' ),
-					'permission_callback' => array( $this, 'is_member' ),
+					'permission_callback' => array( $this, 'can_sign_up' ),
 					'args'                => array( 'distance' => array( 'type' => 'string', 'default' => '' ) ),
 				),
 				array(
 					'methods'             => \WP_REST_Server::DELETABLE,
 					'callback'            => array( $this, 'withdraw' ),
-					'permission_callback' => array( $this, 'is_member' ),
+					'permission_callback' => array( $this, 'can_sign_up' ),
 				),
 			)
 		);
 	}
 
-	public function is_member(): bool|\WP_Error {
-		return Members::is_member( get_current_user_id() )
-			? true
-			: new \WP_Error( 'athclub_not_member', __( 'Only logged-in club members can sign up for a race.', 'athletics-club-manager' ), array( 'status' => rest_authorization_required_code() ) );
+	/** Signing up and withdrawing: only club members, and only for a race in the public calendar. */
+	public function can_sign_up( \WP_REST_Request $request ): bool|\WP_Error {
+		if ( ! Members::is_member( get_current_user_id() ) ) {
+			return new \WP_Error( 'athclub_not_member', __( 'Only logged-in club members can sign up for a race.', 'athletics-club-manager' ), array( 'status' => rest_authorization_required_code() ) );
+		}
+		return Races::is_listed( (int) $request['id'] ) ? true : self::no_race();
+	}
+
+	/** The same answer for a race that does not exist, is not published or is hidden. */
+	private static function no_race(): \WP_Error {
+		return new \WP_Error( 'athclub_no_race', __( 'The race does not exist.', 'athletics-club-manager' ), array( 'status' => 404 ) );
 	}
 
 	public function list( \WP_REST_Request $request ): \WP_REST_Response {
@@ -117,8 +124,8 @@ final class Api implements Registrable {
 
 	public function one( \WP_REST_Request $request ): \WP_REST_Response|\WP_Error {
 		$id = (int) $request['id'];
-		if ( Races::POST_TYPE !== get_post_type( $id ) || 'publish' !== get_post_status( $id ) ) {
-			return new \WP_Error( 'athclub_no_race', __( 'The race does not exist.', 'athletics-club-manager' ), array( 'status' => 404 ) );
+		if ( ! Races::is_listed( $id ) ) {
+			return self::no_race();
 		}
 		return rest_ensure_response( self::prepare_many( array( $id ) )[0] );
 	}
@@ -132,11 +139,8 @@ final class Api implements Registrable {
 		return rest_ensure_response( $out );
 	}
 
-	public function signup( \WP_REST_Request $request ): \WP_REST_Response|\WP_Error {
+	public function signup( \WP_REST_Request $request ): \WP_REST_Response {
 		$id = (int) $request['id'];
-		if ( Races::POST_TYPE !== get_post_type( $id ) ) {
-			return new \WP_Error( 'athclub_no_race', __( 'The race does not exist.', 'athletics-club-manager' ), array( 'status' => 404 ) );
-		}
 		Signups::add( $id, get_current_user_id(), sanitize_text_field( (string) $request['distance'] ) );
 		return rest_ensure_response( self::prepare_many( array( $id ) )[0] );
 	}

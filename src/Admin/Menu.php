@@ -26,6 +26,7 @@ final class Menu implements Registrable {
 
 	public function register(): void {
 		add_action( 'admin_menu', array( $this, 'menu' ) );
+		add_action( 'admin_enqueue_scripts', array( $this, 'scripts' ) );
 		foreach ( array( 'approve', 'reject', 'add_payment', 'delete_payment', 'save_settings', 'export', 'import_races' ) as $action ) {
 			add_action( 'admin_post_athclub_' . $action, array( $this, $action ) );
 		}
@@ -40,6 +41,15 @@ final class Menu implements Registrable {
 		add_submenu_page( 'athclub-members', __( 'Membership applications', 'athletics-club-manager' ), __( 'Applications', 'athletics-club-manager' ) . $bubble, self::CAP, 'athclub-applications', array( $this, 'applications_page' ) );
 		add_submenu_page( 'athclub-members', __( 'Fee payments', 'athletics-club-manager' ), __( 'Payments', 'athletics-club-manager' ), self::CAP, 'athclub-payments', array( $this, 'payments_page' ) );
 		add_submenu_page( 'athclub-members', __( 'Membership settings', 'athletics-club-manager' ), __( 'Settings', 'athletics-club-manager' ), self::CAP, 'athclub-settings', array( $this, 'settings_page' ) );
+	}
+
+	/** The payments screen fills in the amount when a member is chosen. */
+	public function scripts(): void {
+		if ( 'athclub-payments' !== sanitize_key( $_GET['page'] ?? '' ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			return;
+		}
+		$file = 'public/js/payments.js';
+		wp_enqueue_script( 'athclub-payments', plugins_url( $file, ATHCLUB_FILE ), array(), (string) filemtime( plugin_dir_path( ATHCLUB_FILE ) . $file ), true );
 	}
 
 	// ---- pages ------------------------------------------------------------------------------------
@@ -180,12 +190,6 @@ final class Menu implements Registrable {
 			</tbody></table>
 			<?php submit_button( __( 'Save payment', 'athletics-club-manager' ) ); ?>
 		</form>
-		<script>
-			document.getElementById( 'athclub-user' ).addEventListener( 'change', ( e ) => {
-				const fee = e.target.selectedOptions[ 0 ]?.dataset.fee;
-				if ( fee ) { document.getElementById( 'athclub-amount' ).value = Number( fee ).toFixed( 2 ).replace( '.', ',' ); }
-			} );
-		</script>
 		<h2><?php esc_html_e( 'Latest payments', 'athletics-club-manager' ); ?></h2>
 		<table class="widefat striped">
 			<thead><tr>

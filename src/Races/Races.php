@@ -88,6 +88,13 @@ final class Races implements Registrable {
 		return apply_filters( 'athclub_race_sources', $out );
 	}
 
+	/** Whether the race is in the public calendar: a published race that the club has not hidden. */
+	public static function is_listed( int $id ): bool {
+		return self::POST_TYPE === get_post_type( $id )
+			&& 'publish' === get_post_status( $id )
+			&& ! metadata_exists( 'post', $id, '_athclub_hidden' );
+	}
+
 	/**
 	 * A race as plain data, for the block and the REST API.
 	 *
